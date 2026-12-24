@@ -22,7 +22,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      
+       - name: Setup Android SDK
+  run: |
+    echo "y" | sdkmanager --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Install SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
